@@ -1,0 +1,91 @@
+<div class="row mt-4">
+    <!-- Add Patient Form -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Add New Patient</h5>
+            </div>
+            <div class="card-body">
+                <form (ngSubmit)="addPatient()">
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" [(ngModel)]="newPatient.name" name="name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Gender</label>
+                        <select class="form-select" [(ngModel)]="newPatient.gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Age</label>
+                        <input type="number" class="form-control" [(ngModel)]="newPatient.age" name="age" required
+                            min="0">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" [(ngModel)]="newPatient.phoneNumber" name="phone"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Add Patient</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient List -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Patient List</h5>
+                <div class="input-group" style="width: 300px;">
+                    <input type="text" class="form-control" placeholder="Search by name or phone"
+                        [(ngModel)]="searchQuery" (keyup.enter)="searchPatients()">
+                    <button class="btn btn-outline-light" type="button" (click)="searchPatients()">
+                        Search
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Gender</th>
+                                <th>Age</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let patient of patients">
+                                <td>{{ patient.id }}</td>
+                                <td>{{ patient.name }}</td>
+                                <td>{{ patient.gender }}</td>
+                                <td>{{ patient.age }}</td>
+                                <td>{{ patient.phoneNumber }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-danger" (click)="deletePatient(patient.id)">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr *ngIf="patients.length === 0">
+                                <td colspan="6" class="text-center text-muted">No patients found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

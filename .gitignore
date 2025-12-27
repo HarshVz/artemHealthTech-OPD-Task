@@ -1,0 +1,101 @@
+# Java/Maven (Backend)
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Spring Boot
+*.log
+*.log.*
+*.gz
+spring.log
+
+# Node.js/Angular (Frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Angular build artifacts
+opd-frontend/dist/
+opd-frontend/.angular/
+opd-frontend/tmp/
+opd-frontend/out-tsc/
+opd-frontend/bazel-out/
+
+# IDE - IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# IDE - VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# IDE - Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Database
+*.db
+*.sqlite
+*.sql.backup
+
+# Compiled files
+*.class
+*.jar
+*.war
+*.ear
+
+# Package Files
+*.tar.gz
+*.rar
+*.zip
+
+# Virtual environment (if any Python tools are used)
+venv/
+ENV/
+
+# Logs and temp files
+logs/
+*.pid
+*.seed
+*.pid.lock
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+.cache/
+.temp/
+temp/

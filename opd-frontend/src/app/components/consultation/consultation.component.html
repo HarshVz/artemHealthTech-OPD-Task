@@ -1,0 +1,130 @@
+<div class="row mt-4">
+    <!-- Add Consultation Form -->
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Add Consultation</h5>
+            </div>
+            <div class="card-body">
+                <form (ngSubmit)="addConsultation()">
+                    <div class="mb-3">
+                        <label class="form-label">Appointment</label>
+                        <select class="form-select" [(ngModel)]="newConsultation.appointmentId" name="appointment"
+                            required>
+                            <option [value]="0">Select Appointment</option>
+                            <option *ngFor="let appointment of appointments" [value]="appointment.id">
+                                {{ appointment.patient.name }} - {{ appointment.doctor.name }}
+                                ({{ appointment.appointmentTime }})
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Heart Rate (bpm)</label>
+                        <input type="text" class="form-control" [(ngModel)]="newConsultation.heartRate" name="heartRate"
+                            placeholder="e.g., 72" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Blood Pressure</label>
+                        <input type="text" class="form-control" [(ngModel)]="newConsultation.bloodPressure"
+                            name="bloodPressure" placeholder="e.g., 120/80" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" [(ngModel)]="newConsultation.notes" name="notes" rows="3"
+                            placeholder="Consultation notes..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Add Consultation</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- View Patient Consultations -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0">View Patient History</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Select Patient</label>
+                    <select class="form-select" [(ngModel)]="selectedPatientId" name="patientSelect">
+                        <option [value]="0">Select Patient</option>
+                        <option *ngFor="let patient of patients" [value]="patient.id">
+                            {{ patient.name }}
+                        </option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-info w-100" (click)="viewPatientConsultations()">
+                    View Consultations
+                </button>
+
+                <div *ngIf="completedConsultations.length > 0" class="mt-3">
+                    <h6>Completed Consultations:</h6>
+                    <ul class="list-group">
+                        <li *ngFor="let cons of completedConsultations" class="list-group-item">
+                            <strong>{{ cons.appointment.appointmentDate }}</strong><br>
+                            HR: {{ cons.heartRate }}, BP: {{ cons.bloodPressure }}<br>
+                            <small>{{ cons.notes }}</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Consultations List -->
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">All Consultations</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Vitals</th>
+                                <th>Notes</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let consultation of consultations">
+                                <td>{{ consultation.id }}</td>
+                                <td>{{ consultation.appointment.patient.name }}</td>
+                                <td>
+                                    <small>
+                                        HR: {{ consultation.heartRate }}<br>
+                                        BP: {{ consultation.bloodPressure }}
+                                    </small>
+                                </td>
+                                <td><small>{{ consultation.notes || 'N/A' }}</small></td>
+                                <td>
+                                    <span class="badge"
+                                        [ngClass]="consultation.completed ? 'bg-success' : 'bg-warning'">
+                                        {{ consultation.completed ? 'Completed' : 'Pending' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button *ngIf="!consultation.completed" class="btn btn-sm btn-success"
+                                        (click)="markComplete(consultation.id)">
+                                        Complete
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr *ngIf="consultations.length === 0">
+                                <td colspan="6" class="text-center text-muted">No consultations found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

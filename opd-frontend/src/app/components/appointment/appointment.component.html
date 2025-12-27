@@ -1,0 +1,95 @@
+<div class="row mt-4">
+    <!-- Book Appointment Form -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Book Appointment</h5>
+            </div>
+            <div class="card-body">
+                <form (ngSubmit)="bookAppointment()">
+                    <div class="mb-3">
+                        <label class="form-label">Patient</label>
+                        <select class="form-select" [(ngModel)]="newAppointment.patientId" name="patient" required>
+                            <option [value]="0">Select Patient</option>
+                            <option *ngFor="let patient of patients" [value]="patient.id">
+                                {{ patient.name }} ({{ patient.phoneNumber }})
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Doctor</label>
+                        <select class="form-select" [(ngModel)]="newAppointment.doctorId" name="doctor" required>
+                            <option [value]="0">Select Doctor</option>
+                            <option *ngFor="let doctor of doctors" [value]="doctor.id">
+                                {{ doctor.name }} - {{ doctor.specialization }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" [(ngModel)]="newAppointment.appointmentDate" name="date"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Time</label>
+                        <input type="time" class="form-control" [(ngModel)]="newAppointment.appointmentTime" name="time"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Book Appointment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Appointments List -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Today's Appointments</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let appointment of appointments">
+                                <td>{{ appointment.id }}</td>
+                                <td>{{ appointment.patient.name }}</td>
+                                <td>{{ appointment.doctor.name }}</td>
+                                <td>{{ appointment.appointmentTime }}</td>
+                                <td>
+                                    <span class="badge"
+                                        [ngClass]="appointment.status === 'COMPLETED' ? 'bg-success' : appointment.status === 'CANCELLED' ? 'bg-danger' : 'bg-warning'">
+                                        {{ appointment.status }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button *ngIf="appointment.status === 'SCHEDULED'" class="btn btn-sm btn-danger"
+                                        (click)="cancelAppointment(appointment.id)">
+                                        Cancel
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr *ngIf="appointments.length === 0">
+                                <td colspan="6" class="text-center text-muted">No appointments for today</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
